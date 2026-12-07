@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_name }} — In Remembrance of Him{% endblock %}</title>
+  <meta name="description" content="{% block description %}A quiet, respectful space to learn about Imam al-Mahdi (aj), read narrations, and find prayers for spiritual connection.{% endblock %}">
+  <meta name="theme-color" content="#0b2d22">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/Vazirmatn-Variable.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/CormorantGaramond.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('nur-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved || (prefersDark ? 'dark' : 'light');
+      } catch (error) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    }());
+  </script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="{{ site_name }} home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="16" y="16" width="32" height="32" rx="2"></rect>
+          <rect x="16" y="16" width="32" height="32" rx="2" transform="rotate(45 32 32)"></rect>
+          <circle cx="32" cy="32" r="8"></circle>
+          <circle class="brand-dot" cx="32" cy="32" r="2.4"></circle>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">{{ site_name }}</span>
+          <span class="brand-fa" lang="fa" dir="rtl">{{ site_name_fa }}</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        {% for endpoint, label, label_fa in nav_items %}
+          <a href="{{ url_for(endpoint) }}" class="nav-link{% if request.endpoint == endpoint %} is-active{% endif %}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>
+            {{ label }}
+          </a>
+        {% endfor %}
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch theme">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 14.1A8.3 8.3 0 0 1 9.9 3.8a8.5 8.5 0 1 0 10.3 10.3Z"></path>
+          </svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+        </button>
+
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" data-mobile-nav>
+      <nav class="container mobile-nav-inner" aria-label="Mobile navigation">
+        {% for endpoint, label, label_fa in nav_items %}
+          <a href="{{ url_for(endpoint) }}" class="mobile-nav-link{% if request.endpoint == endpoint %} is-active{% endif %}">
+            <span>{{ label }}</span>
+            <span class="mobile-nav-fa" lang="fa" dir="rtl">{{ label_fa }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="{{ url_for('index') }}">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="16" y="16" width="32" height="32" rx="2"></rect>
+            <rect x="16" y="16" width="32" height="32" rx="2" transform="rotate(45 32 32)"></rect>
+            <circle cx="32" cy="32" r="8"></circle>
+            <circle class="brand-dot" cx="32" cy="32" r="2.4"></circle>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">{{ site_name }}</span>
+            <span class="brand-fa" lang="fa" dir="rtl">{{ site_name_fa }}</span>
+          </span>
+        </a>
+        <p class="footer-verse" lang="fa" dir="rtl">اللَّهُمَّ عَجِّلْ لِوَلِيِّكَ الْفَرَجَ</p>
+        <p class="footer-note">A quiet space for remembrance, learning, and hope.</p>
+      </div>
+
+      <div class="footer-column">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="{{ url_for('about') }}">About Imam al-Mahdi</a></li>
+          <li><a href="{{ url_for('hadiths') }}">Hadiths &amp; narrations</a></li>
+          <li><a href="{{ url_for('duas') }}">Duas &amp; practices</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact &amp; suggestions</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h2>Connect</h2>
+        <ul>
+          <li><a href="mailto:{{ contact.email }}">Email</a></li>
+          <li><a href="{{ contact.telegram }}" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="{{ contact.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+        <p class="footer-disclaimer">For religious rulings, please consult a qualified scholar.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; {{ current_year }} {{ site_name }}. Made with care.</p>
+      <p>No images of the Imam. No ads, tracking, or autoplay.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+  </button>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+
+{% block title %}In Remembrance of Him — {{ site_name }}{% endblock %}
+{% block description %}A calm, respectful introduction to Imam al-Mahdi (aj): his life, the occultation, narrations, and supplications for spiritual connection.{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-wash" aria-hidden="true"></div>
+  <div class="hero-stars" aria-hidden="true"></div>
+
+  <svg class="hero-ornament" viewBox="0 0 720 720" aria-hidden="true">
+    <circle cx="360" cy="360" r="337"></circle>
+    <circle cx="360" cy="360" r="292" stroke-dasharray="1 12"></circle>
+    <rect x="170" y="170" width="380" height="380"></rect>
+    <rect x="170" y="170" width="380" height="380" transform="rotate(22.5 360 360)"></rect>
+    <rect x="170" y="170" width="380" height="380" transform="rotate(45 360 360)"></rect>
+    <rect x="170" y="170" width="380" height="380" transform="rotate(67.5 360 360)"></rect>
+    <circle cx="360" cy="360" r="194" stroke-dasharray="2 9"></circle>
+    <rect x="258" y="258" width="204" height="204" transform="rotate(45 360 360)"></rect>
+    <circle class="ornament-center" cx="360" cy="360" r="98"></circle>
+  </svg>
+
+  <div class="container hero-inner">
+    <p class="eyebrow eyebrow--light reveal" data-reveal>
+      <span class="eyebrow-line"></span>
+      A quiet space of remembrance
+      <span class="eyebrow-line"></span>
+    </p>
+
+    <h1 class="hero-title reveal" data-reveal>
+      In Remembrance<br>
+      <span class="hero-title-em">of Him...</span>
+    </h1>
+
+    <p class="hero-fa reveal" lang="fa" dir="rtl" data-reveal>به یاد او…</p>
+
+    <p class="hero-lead reveal" data-reveal>
+      A gentle introduction to Imam al-Mahdi (aj) — the awaited guide of the
+      Prophet’s family — and a space to pause, learn, and renew the heart’s connection.
+    </p>
+
+    <div class="hero-actions reveal" data-reveal>
+      <a class="button button--gold" href="{{ url_for('about') }}">
+        Learn more
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <a class="button button--outline-light" href="{{ url_for('duas') }}#dua-faraj">Dua Faraj</a>
+    </div>
+
+    <figure class="hero-verse reveal" data-reveal>
+      <p class="arabic arabic--hero" lang="ar" dir="rtl">وَنُرِيدُ أَن نَّمُنَّ عَلَى الَّذِينَ اسْتُضْعِفُوا فِي الْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ الْوَارِثِينَ</p>
+      <figcaption>
+        <span>“And We desired to bestow a favour upon those who were oppressed in the land, and to make them leaders and make them inheritors.”</span>
+        <small>Surah al-Qasas 28:5</small>
+      </figcaption>
+    </figure>
+  </div>
+
+  <a class="scroll-cue" href="#begin" aria-label="Continue to the introduction">
+    <span>Enter quietly</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
+  </a>
+</section>
+
+<section class="section section--cream" id="begin">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-copy">
+        <p class="eyebrow reveal" data-reveal><span class="eyebrow-line"></span>Who is he?</p>
+        <h2 class="display-title reveal" data-reveal>A presence hidden from sight,<br><em>not from hearts.</em></h2>
+        <p class="lead reveal" data-reveal>
+          Imam Muhammad ibn al-Hasan al-Mahdi (aj) is the twelfth Imam of the
+          Prophet’s household. For more than a thousand years, believers have
+          turned to him in hope — not as a distant legend, but as a living proof
+          of God’s guidance.
+        </p>
+        <p class="reveal" data-reveal>
+          This site does not attempt to explain every mystery. It offers a quiet
+          doorway: a short introduction, carefully sourced narrations, and prayers
+          that have been recited by longing hearts across generations.
+        </p>
+        <a class="text-link reveal" data-reveal href="{{ url_for('about') }}">
+          Read his story
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+      </div>
+
+      <div class="intro-aside reveal" data-reveal>
+        <div class="medallion-card">
+          <svg class="medallion" viewBox="0 0 240 240" aria-hidden="true">
+            <circle cx="120" cy="120" r="104"></circle>
+            <circle cx="120" cy="120" r="88" stroke-dasharray="1 7"></circle>
+            <rect x="64" y="64" width="112" height="112" transform="rotate(45 120 120)"></rect>
+            <rect x="64" y="64" width="112" height="112"></rect>
+            <circle cx="120" cy="120" r="30"></circle>
+          </svg>
+          <blockquote>
+            <p class="arabic" lang="ar" dir="rtl">إِنَّ الْأَرْضَ لَا تَخْلُو مِنْ حُجَّةٍ لِلَّهِ</p>
+            <p>“The earth is never empty of a proof of Allah.”</p>
+            <cite>Imam al-Sadiq (a) · Al-Kafi</cite>
+          </blockquote>
+        </div>
+
+        <dl class="stat-row">
+          <div>
+            <dt>12th Imam</dt>
+            <dd>of the Prophet’s household</dd>
+          </div>
+          <div>
+            <dt>255 AH</dt>
+            <dd>born in Samarra</dd>
+          </div>
+          <div>
+            <dt>329 AH</dt>
+            <dd>Major Occultation begins</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <p class="eyebrow reveal" data-reveal><span class="eyebrow-line"></span>Begin where you are<span class="eyebrow-line"></span></p>
+      <h2 class="display-title reveal" data-reveal>Three quiet <em>doorways</em></h2>
+      <p class="section-subtitle reveal" data-reveal>There is no single way to draw near. Begin with what your heart can hold today.</p>
+    </div>
+
+    <div class="path-grid">
+      <a class="path-card reveal" data-reveal href="{{ url_for('about') }}">
+        <span class="path-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"></path><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path><path d="M8 7h8M8 10h5"></path></svg>
+        </span>
+        <span class="path-number">01</span>
+        <h3>Know his story</h3>
+        <p>His lineage, his birth, the two occultations, and the titles that carry centuries of meaning.</p>
+        <span class="path-link">Explore the introduction <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </a>
+
+      <a class="path-card reveal" data-reveal href="{{ url_for('hadiths') }}">
+        <span class="path-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"></path><path d="M8 8h8M8 12h8M8 16h5"></path><path d="M5 4 3 6v14h14"></path></svg>
+        </span>
+        <span class="path-number">02</span>
+        <h3>Read the words</h3>
+        <p>Narrations in Arabic, with English and Persian translations, sources, and a way to share them.</p>
+        <span class="path-link">Browse the hadiths <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </a>
+
+      <a class="path-card reveal" data-reveal href="{{ url_for('duas') }}">
+        <span class="path-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"></path></svg>
+        </span>
+        <span class="path-number">03</span>
+        <h3>Turn in prayer</h3>
+        <p>Dua Faraj, Dua al-Ahad, and Dua al-Nudba — complete Arabic texts, readable and copyable.</p>
+        <span class="path-link">Open the duas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div>
+        <p class="eyebrow reveal" data-reveal><span class="eyebrow-line"></span>Words that remain</p>
+        <h2 class="display-title reveal" data-reveal>Narrations for a <em>waiting heart</em></h2>
+      </div>
+      <a class="text-link reveal" data-reveal href="{{ url_for('hadiths') }}">
+        All narrations
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+
+    <div class="hadith-grid hadith-grid--home">
+      {% for hadith in featured %}
+        <article class="hadith-card reveal" data-reveal>
+          <div class="hadith-top">
+            <span class="hadith-kicker">0{{ loop.index }}</span>
+            <span class="quote-mark" aria-hidden="true">”</span>
+          </div>
+          <h3>{{ hadith.title }}</h3>
+          <p class="hadith-narrator">{{ hadith.narrator }}</p>
+          <p class="arabic arabic--card" lang="ar" dir="rtl">{{ hadith.arabic }}</p>
+          <p class="hadith-translation">{{ hadith.english }}</p>
+          <div class="hadith-footer">
+            <span class="source-line">{{ hadith.source }}</span>
+            <button class="small-action" type="button" data-copy-hadith>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8z"></path><path d="M5 16H4V4h12v1"></path></svg>
+              Copy
+            </button>
+          </div>
+          <a class="card-anchor" href="{{ url_for('hadiths') }}#{{ hadith.id }}" aria-label="Open narration: {{ hadith.title }}"></a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="waiting-band">
+  <div class="waiting-stars" aria-hidden="true"></div>
+  <div class="container waiting-inner">
+    <div class="waiting-copy reveal" data-reveal>
+      <p class="eyebrow eyebrow--light"><span class="eyebrow-line"></span>Days of waiting</p>
+      <h2 class="display-title display-title--light">Every passing day is <em>a day closer.</em></h2>
+      <p>
+        An approximate, symbolic count since the beginning of the Major
+        Occultation in 329 AH / 941 CE.
+      </p>
+    </div>
+
+    <div class="waiting-counter reveal" data-reveal data-waiting-counter aria-label="Approximate days since the beginning of the Major Occultation">
+      <span class="counter-value" data-waiting-value>—</span>
+      <span class="counter-label">days of hope</span>
+      <span class="counter-note">since 329 AH</span>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="closing-panel reveal" data-reveal>
+      <svg class="closing-ornament" viewBox="0 0 320 320" aria-hidden="true">
+        <circle cx="160" cy="160" r="148"></circle>
+        <circle cx="160" cy="160" r="128" stroke-dasharray="1 8"></circle>
+        <rect x="82" y="82" width="156" height="156" transform="rotate(45 160 160)"></rect>
+        <rect x="82" y="82" width="156" height="156"></rect>
+      </svg>
+      <p class="eyebrow"><span class="eyebrow-line"></span>A living connection</p>
+      <h2 class="display-title">The heart that remembers<br><em>is never far.</em></h2>
+      <p>Begin with a single prayer, a single narration, or a single quiet minute of remembrance.</p>
+      <div class="closing-actions">
+        <a class="button button--green" href="{{ url_for('duas') }}#dua-faraj">Recite Dua Faraj</a>
+        <a class="button button--ghost" href="{{ url_for('contact') }}">Share a reflection</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

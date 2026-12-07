@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Duas &amp; Practices — {{ site_name }}{% endblock %}
+{% block description %}Read Dua Faraj, Dua al-Ahad, and Dua al-Nudba in full Arabic with English translations, and learn how these supplications connect the heart to Imam al-Mahdi (aj).{% endblock %}
+{% block body_class %}page-duas{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--compact" id="duas-top">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <svg class="page-hero-ornament" viewBox="0 0 420 420" aria-hidden="true">
+    <circle cx="210" cy="210" r="196"></circle>
+    <circle cx="210" cy="210" r="168" stroke-dasharray="1 10"></circle>
+    <rect x="92" y="92" width="236" height="236" transform="rotate(45 210 210)"></rect>
+    <rect x="92" y="92" width="236" height="236"></rect>
+  </svg>
+  <div class="container page-hero-inner">
+    <p class="eyebrow eyebrow--light reveal" data-reveal><span class="eyebrow-line"></span>Turn in prayer</p>
+    <h1 class="page-title reveal" data-reveal>Duas &amp; <em>practices</em></h1>
+    <p class="page-lead reveal" data-reveal>
+      Supplications that have carried the remembrance of the awaited Imam
+      across generations. Read the full Arabic text, follow the translation,
+      and return to them often.
+    </p>
+    <p class="page-title-fa reveal" lang="fa" dir="rtl" data-reveal>ادعیه و اعمال</p>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <div class="reading-note reveal" data-reveal>
+      <span class="reading-note-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"></path></svg>
+      </span>
+      <p>
+        These are acts of worship, best approached with calm and presence.
+        Translations are offered as an aid; for pronunciation and finer points,
+        turn to a qualified teacher or a trusted prayer guide.
+      </p>
+      <button class="small-action" type="button" data-copy-link data-share-url="{{ url_for('duas', _external=True) }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"></path></svg>
+        Share this page
+      </button>
+    </div>
+
+    <div class="dua-layout">
+      <aside class="dua-sidebar reveal" data-reveal>
+        <div class="dua-index">
+          <p class="dua-index-title">On this page</p>
+          <nav aria-label="Duas on this page">
+            {% for dua in duas %}
+              <a class="dua-index-link{% if requested == dua.slug %} is-requested{% endif %}" href="#{{ dua.slug }}">
+                <span class="dua-index-num">0{{ loop.index }}</span>
+                <span>{{ dua.title }}</span>
+                <span class="dua-index-fa" lang="fa" dir="rtl">{{ dua.persian_title }}</span>
+              </a>
+            {% endfor %}
+          </nav>
+        </div>
+      </aside>
+
+      <div class="dua-main">
+        {% for dua in duas %}
+          <article class="dua-article reveal" id="{{ dua.slug }}" data-reveal>
+            <header class="dua-article-head">
+              <p class="dua-eyebrow">{{ dua.eyebrow }}</p>
+              <h2 class="dua-title">{{ dua.title }}</h2>
+              <p class="dua-title-fa" lang="fa" dir="rtl">{{ dua.persian_title }}</p>
+              <p class="dua-subtitle">{{ dua.subtitle }}</p>
+            </header>
+
+            <p class="dua-intro">{{ dua.intro }}</p>
+
+            <div class="dua-meta">
+              <div class="dua-meta-item">
+                <h3>Source</h3>
+                <p>{{ dua.source }}</p>
+              </div>
+              <div class="dua-meta-item">
+                <h3>A note on reciting</h3>
+                <p>{{ dua.note }}</p>
+              </div>
+            </div>
+
+            <ol class="dua-segments">
+              {% for segment in dua.segments %}
+                <li class="dua-segment">
+                  <span class="dua-segment-num">{{ loop.index }}</span>
+                  <div class="dua-segment-body">
+                    <p class="dua-segment-arabic" lang="ar" dir="rtl">{{ segment.arabic }}</p>
+                    <p class="dua-segment-translation">{{ segment.translation }}</p>
+                  </div>
+                </li>
+              {% endfor %}
+            </ol>
+
+            <div class="dua-actions">
+              <button class="small-action" type="button" data-copy-dua>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8z"></path><path d="M5 16H4V4h12v1"></path></svg>
+                Copy full dua
+              </button>
+              <button class="small-action" type="button" data-copy-link data-share-url="{{ url_for('duas', _external=True) }}#{{ dua.slug }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"></path></svg>
+                Share
+              </button>
+              <a class="dua-top-link" href="#duas-top">Back to top ↑</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

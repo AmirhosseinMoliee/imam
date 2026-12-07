@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found — {{ site_name }}{% endblock %}
+{% block description %}The page you were looking for could not be found. Return to the home page or explore the narrations and supplications.{% endblock %}
+{% block body_class %}page-not-found{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <svg class="error-ornament" viewBox="0 0 540 540" aria-hidden="true">
+    <circle cx="270" cy="270" r="250"></circle>
+    <circle cx="270" cy="270" r="214" stroke-dasharray="1 12"></circle>
+    <rect x="118" y="118" width="304" height="304" transform="rotate(45 270 270)"></rect>
+    <rect x="118" y="118" width="304" height="304"></rect>
+    <circle cx="270" cy="270" r="120" stroke-dasharray="2 10"></circle>
+  </svg>
+
+  <div class="container error-inner">
+    <p class="error-code" aria-hidden="true">404</p>
+    <h1 class="error-title">This path is quiet.</h1>
+    <p class="error-text">
+      The page you were looking for could not be found. Perhaps it moved, or the
+      link was mistyped. You can return to the beginning, or continue with the
+      narrations and prayers.
+    </p>
+    <p class="page-title-fa" lang="fa" dir="rtl">این صفحه یافت نشد</p>
+    <div class="error-actions">
+      <a class="button button--gold" href="{{ url_for('index') }}">Return home</a>
+      <a class="button button--outline-light" href="{{ url_for('hadiths') }}">Read the hadiths</a>
+      <a class="button button--outline-light" href="{{ url_for('duas') }}">Open the duas</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

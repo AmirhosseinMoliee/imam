@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Hadiths &amp; Narrations — {{ site_name }}{% endblock %}
+{% block description %}Read narrations about Imam al-Mahdi (aj) in Arabic with English and Persian translations, sources, and shareable links.{% endblock %}
+{% block body_class %}page-hadiths{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--compact">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <svg class="page-hero-ornament" viewBox="0 0 420 420" aria-hidden="true">
+    <circle cx="210" cy="210" r="196"></circle>
+    <circle cx="210" cy="210" r="168" stroke-dasharray="1 10"></circle>
+    <rect x="92" y="92" width="236" height="236" transform="rotate(45 210 210)"></rect>
+    <rect x="92" y="92" width="236" height="236"></rect>
+  </svg>
+  <div class="container page-hero-inner">
+    <p class="eyebrow eyebrow--light reveal" data-reveal><span class="eyebrow-line"></span>Words that remain</p>
+    <h1 class="page-title reveal" data-reveal>Hadiths &amp; <em>narrations</em></h1>
+    <p class="page-lead reveal" data-reveal>
+      A small, carefully sourced collection about the awaited Imam. Each card
+      includes the Arabic text, an English translation, a Persian translation,
+      and its source.
+    </p>
+    <p class="page-title-fa reveal" lang="fa" dir="rtl" data-reveal>روایات و احادیث</p>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <div class="reading-note reveal" data-reveal>
+      <span class="reading-note-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"></path><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path></svg>
+      </span>
+      <p>
+        A narration is best read with context. These translations are offered as
+        an aid to reflection, not as a substitute for studying the full source and
+        the explanations of qualified scholars.
+      </p>
+      <button class="small-action" type="button" data-copy-link data-share-url="{{ url_for('hadiths', _external=True) }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"></path></svg>
+        Share this page
+      </button>
+    </div>
+
+    <div class="hadith-grid hadith-grid--full">
+      {% for hadith in hadiths %}
+        <article class="hadith-card hadith-card--full reveal" id="{{ hadith.id }}" data-reveal>
+          <div class="hadith-top">
+            <div>
+              <span class="hadith-kicker">0{{ loop.index }}</span>
+              <span class="hadith-narrator">{{ hadith.narrator }}</span>
+            </div>
+            <span class="quote-mark" aria-hidden="true">”</span>
+          </div>
+
+          <h2 class="hadith-title">{{ hadith.title }}</h2>
+
+          <p class="arabic arabic--large" lang="ar" dir="rtl">{{ hadith.arabic }}</p>
+
+          <div class="translation-block">
+            <p>{{ hadith.english }}</p>
+            <p class="translation-fa" lang="fa" dir="rtl">{{ hadith.persian }}</p>
+          </div>
+
+          <p class="hadith-reflection">{{ hadith.reflection }}</p>
+
+          <div class="hadith-source">
+            <span>Source</span>
+            <p>{{ hadith.source }}</p>
+          </div>
+
+          <div class="hadith-actions">
+            <button class="small-action" type="button" data-copy-hadith>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8z"></path><path d="M5 16H4V4h12v1"></path></svg>
+              Copy narration
+            </button>
+            <button class="small-action" type="button" data-copy-link data-share-url="{{ url_for('hadiths', _external=True) }}#{{ hadith.id }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"></path></svg>
+              Share
+            </button>
+            <a class="small-action small-action--link" href="#{{ hadith.id }}" aria-label="Direct link to this narration" title="Direct link">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"></path></svg>
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="end-note reveal" data-reveal>
+      <p>Continue with the prayers that have carried this remembrance through generations.</p>
+      <a class="text-link" href="{{ url_for('duas') }}">
+        Explore the duas
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}
